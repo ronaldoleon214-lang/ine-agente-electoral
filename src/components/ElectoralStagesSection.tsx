@@ -2,9 +2,17 @@ import { useState } from "react";
 import { CheckCircle2, ArrowRight } from "lucide-react";
 import { ELECTORAL_STAGES } from "../data/electoralKnowledge";
 
+const STAGE_IMAGES = [
+  "/images/hero-ciudadania.jpg",
+  "/images/votacion-ciudadana.jpg",
+  "/images/jornada-electoral.jpg",
+  "/images/casilla-accesible.jpg"
+];
+
 export function ElectoralStagesSection() {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const current = ELECTORAL_STAGES[selectedIndex];
+  const currentImage = STAGE_IMAGES[selectedIndex] ?? "/images/jornada-electoral.jpg";
 
   return (
     <section id="etapas" className="bg-white py-12 sm:py-16">
@@ -115,9 +123,9 @@ export function ElectoralStagesSection() {
 
             <div className="relative min-h-[280px] lg:col-span-5">
               <img
-                src="/images/jornada-electoral.jpg"
-                alt="Casilla electoral y urna de votación transparente"
-                className="h-full w-full object-cover object-center"
+                src={currentImage}
+                alt={current.title}
+                className="h-full w-full object-cover object-center transition-all duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#1D1D1B]/80 via-transparent to-transparent lg:bg-gradient-to-r lg:from-[#1D1D1B] lg:via-transparent lg:to-transparent" />
             </div>
