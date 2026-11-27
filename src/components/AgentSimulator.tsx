@@ -283,17 +283,17 @@ export function AgentSimulator({ externalQuery }: AgentSimulatorProps) {
           </button>
         </div>
 
-        <div className="grid items-stretch gap-6 lg:grid-cols-12">
+        <div className="grid items-stretch gap-5 lg:grid-cols-12">
           {/* Left panel: Frequent Questions filtered by activeProfile */}
-          <div className="flex flex-col justify-between gap-4 lg:col-span-4">
-            <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-xs">
-              <div className="mb-3.5 flex items-center justify-between gap-2 text-xs font-bold uppercase tracking-wider text-[#6E7175]">
+          <div className="flex flex-col justify-between gap-3 lg:col-span-4">
+            <div className="flex-1 rounded-2xl border border-[#E5E7EB] bg-white p-4 shadow-xs">
+              <div className="mb-3 flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider text-[#6E7175]">
                 <span className="flex items-center gap-2">
-                  <MessageSquareText className="h-4 w-4 text-[#D5007F]" />
+                  <MessageSquareText className="h-3.5 w-3.5 text-[#D5007F]" />
                   Consultas · {activeProfile}
                 </span>
               </div>
-              <div className="space-y-2">
+              <div className="space-y-1.5">
                 {currentQuestions.map((item) => {
                   const isActive = activeTopicId === item.id;
                   const Icon = QUESTION_ICONS[item.id] ?? MessageSquareText;
@@ -302,14 +302,14 @@ export function AgentSimulator({ externalQuery }: AgentSimulatorProps) {
                       key={item.id}
                       type="button"
                       onClick={() => handleAsk(item.question, item)}
-                      className={`flex w-full items-start gap-3 rounded-xl border p-3 text-left transition-all ${
+                      className={`flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-all ${
                         isActive
-                          ? "border-[#D5007F] bg-[#D5007F] text-white shadow-md shadow-[#D5007F]/15"
+                          ? "border-[#D5007F] bg-[#D5007F] text-white shadow-sm shadow-[#D5007F]/15"
                           : "border-[#E5E7EB] bg-[#F9FAFB] text-[#1D1D1B] hover:border-[#F5C2E0] hover:bg-[#FDF2F8]"
                       }`}
                     >
                       <div
-                        className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
+                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
                           isActive
                             ? "bg-white/20 text-white"
                             : "bg-white text-[#D5007F] shadow-2xs"
@@ -320,12 +320,12 @@ export function AgentSimulator({ externalQuery }: AgentSimulatorProps) {
                       <div className="min-w-0 flex-1">
                         <span
                           className={`block text-[10px] font-bold uppercase tracking-wider ${
-                            isActive ? "text-white/90" : "text-[#D5007F]"
+                            isActive ? "text-white/85" : "text-[#D5007F]"
                           }`}
                         >
                           {item.category}
                         </span>
-                        <span className="mt-0.5 block text-xs font-semibold leading-snug sm:text-sm">
+                        <span className="mt-0.5 block truncate text-xs font-semibold sm:text-[13px]">
                           {item.shortLabel}
                         </span>
                       </div>
@@ -335,25 +335,24 @@ export function AgentSimulator({ externalQuery }: AgentSimulatorProps) {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[#2E2E2B] border-l-4 border-l-[#D5007F] bg-[#1D1D1B] p-4 text-white">
-              <div className="flex items-start gap-3">
-                <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#FF6EC4]" />
+            <div className="rounded-2xl bg-[#1D1D1B] px-4 py-3.5 text-white">
+              <div className="flex items-center gap-3">
+                <ShieldCheck className="h-5 w-5 shrink-0 text-[#FF6EC4]" />
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#FF6EC4]">
-                    Garantía de Neutralidad
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#FF6EC4]">
+                    Neutralidad RAG Verificada
                   </p>
-                  <p className="mt-1 text-xs leading-relaxed text-[#D1D5DB]">
-                    Operación con recuperación cerrada (RAG) sobre documentos
-                    oficiales del INE. Bloquea opiniones políticas o
-                    recomendación del voto.
+                  <p className="mt-0.5 text-[11px] leading-snug text-[#D1D5DB]">
+                    Respuestas acotadas a documentos oficiales del INE. Cero
+                    sesgo político.
                   </p>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Right panel: Interactive Chat Interface with fixed height and internal scroll */}
-          <div className="flex h-[560px] flex-col overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-md lg:col-span-8 lg:h-[640px]">
+          {/* Right panel: Interactive Chat Interface with matched height */}
+          <div className="flex h-[540px] flex-col overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-md lg:col-span-8 lg:h-[580px]">
             {/* Chat header with functional profile switcher */}
             <div className="border-b border-[#2E2E2B] border-t-4 border-t-[#D5007F] bg-[#1D1D1B] px-5 py-3.5 text-white">
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -414,7 +413,7 @@ export function AgentSimulator({ externalQuery }: AgentSimulatorProps) {
                     className={`max-w-[85%] rounded-2xl px-4 py-3.5 sm:max-w-[78%] ${
                       msg.role === "user"
                         ? "rounded-tr-sm bg-[#D5007F] text-white shadow-xs"
-                        : "rounded-tl-sm border border-[#E5E7EB] border-l-4 border-l-[#D5007F] bg-white text-[#1D1D1B] shadow-2xs"
+                        : "rounded-tl-sm border border-[#E5E7EB] bg-white text-[#1D1D1B] shadow-xs"
                     }`}
                   >
                     <div className="space-y-2 text-sm leading-relaxed">
