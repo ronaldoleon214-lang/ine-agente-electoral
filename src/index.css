@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --ine-rosa: #d5007f;
+    --ine-rosa-dark: #a80064;
+    --ine-rosa-light: #fdf2f8;
+    --ine-rosa-border: #f5c2e0;
+    --ine-black: #1d1d1b;
+    --ine-oxford: #3d3e40;
+    --ine-gray: #6e7175;
+    --ine-cool-gray: #b2b2b2;
+    --ine-surface: #f6f7f9;
+    --ine-white: #ffffff;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 7.5rem;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  }
+}
+
+.bg-ine-hero {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(
+      circle at 85% 20%,
+      rgba(213, 0, 127, 0.06) 0%,
+      rgba(213, 0, 127, 0) 48%
+    ),
+    radial-gradient(
+      circle at 10% 90%,
+      rgba(213, 0, 127, 0.035) 0%,
+      rgba(213, 0, 127, 0) 42%
+    );
+}
+
+.ine-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(213, 0, 127, 0.35) transparent;
+}
+.ine-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.ine-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.ine-scroll::-webkit-scrollbar-thumb {
+  background: rgba(29, 29, 27, 0.18);
+  border-radius: 9999px;
+}
+.ine-scroll::-webkit-scrollbar-thumb:hover {
+  background: #d5007f;
+}
