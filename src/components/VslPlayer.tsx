@@ -67,26 +67,29 @@ export function VslPlayer() {
   const [chapterIndex, setChapterIndex] = useState(0);
   const [progress, setProgress] = useState(0);
 
-  const current = VSL_CHAPTERS[chapterIndex];
+  const safeIndex = Math.min(
+    Math.max(chapterIndex, 0),
+    VSL_CHAPTERS.length - 1
+  );
+  const current = VSL_CHAPTERS[safeIndex];
 
   useEffect(() => {
     if (!isPlaying) return;
     const interval = setInterval(() => {
-      setProgress((prev) => {
-        if (prev >= 100) {
-          if (chapterIndex < VSL_CHAPTERS.length - 1) {
-            setChapterIndex((c) => c + 1);
-            return 0;
-          } else {
-            setIsPlaying(false);
-            return 100;
-          }
-        }
-        return prev + 2;
-      });
+      setProgress((prev) => (prev >= 100 ? 100 : prev + 2));
     }, 100);
     return () => clearInterval(interval);
-  }, [isPlaying, chapterIndex]);
+  }, [isPlaying]);
+
+  useEffect(() => {
+    if (!isPlaying || progress < 100) return;
+    if (safeIndex < VSL_CHAPTERS.length - 1) {
+      setChapterIndex(safeIndex + 1);
+      setProgress(0);
+    } else {
+      setIsPlaying(false);
+    }
+  }, [progress, isPlaying, safeIndex]);
 
   const handleStart = () => {
     setHasStarted(true);
