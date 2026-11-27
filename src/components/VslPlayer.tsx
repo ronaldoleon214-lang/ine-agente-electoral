@@ -135,45 +135,43 @@ export function VslPlayer() {
             </span>
           </div>
 
-          {/* Center Play Overlay (before starting or when paused) */}
+          {/* Center Play Overlay (clean, unobstructed) */}
           {!isPlaying && (
             <button
               type="button"
               onClick={handleStart}
               aria-label="Reproducir presentación ejecutiva"
-              className="group absolute inset-0 flex flex-col items-center justify-center gap-3 focus:outline-none"
+              className="group absolute inset-0 flex flex-col items-center justify-center gap-2.5 focus:outline-none"
             >
-              <div className="relative flex h-20 w-20 items-center justify-center rounded-full bg-[#D5007F] text-white shadow-2xl shadow-[#D5007F]/50 transition-transform duration-300 group-hover:scale-110">
+              <div className="relative flex h-16 w-16 items-center justify-center rounded-full bg-[#D5007F] text-white shadow-2xl shadow-[#D5007F]/50 transition-transform duration-300 group-hover:scale-110">
                 <span className="absolute inset-0 animate-ping rounded-full bg-[#D5007F]/40" />
-                <Play className="relative ml-1 h-8 w-8 fill-current" />
+                <Play className="relative ml-1 h-7 w-7 fill-current" />
               </div>
-              <span className="rounded-full bg-black/75 px-4 py-1.5 text-xs font-bold tracking-wide text-white backdrop-blur-md">
+              <span className="rounded-full bg-black/75 px-4 py-1 text-xs font-bold tracking-wide text-white backdrop-blur-md">
                 {hasStarted
                   ? "Reanudar presentación"
                   : "Ver Video de la Propuesta (01:30)"}
               </span>
             </button>
           )}
+        </div>
 
-          {/* Bottom Narrative Subtitles Overlay */}
-          <div className="absolute right-4 bottom-4 left-4">
-            <div className="rounded-2xl border border-white/15 bg-black/75 p-4 text-white backdrop-blur-md">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#FF6EC4]">
-                  {current.num} · {current.title}
-                </span>
-                <span className="rounded bg-[#D5007F]/25 px-2 py-0.5 text-[10px] font-bold text-[#FF6EC4]">
-                  {current.stat}
-                </span>
-              </div>
-              <p className="mt-1 font-display text-base font-bold leading-snug text-white sm:text-lg">
-                {current.headline}
-              </p>
-              <p className="mt-1 text-xs leading-relaxed text-[#D1D5DB]">
-                {current.caption}
-              </p>
-            </div>
+        {/* Clean Narrative Caption Strip below photo (keeps photo uncluttered) */}
+        <div className="border-b border-[#2E2E2B] bg-[#181817] px-5 py-3.5 text-white">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#FF6EC4]">
+              {current.num} · {current.title}
+            </span>
+            <span className="rounded bg-[#D5007F]/20 px-2 py-0.5 text-[10px] font-bold text-[#FF6EC4]">
+              {current.stat}
+            </span>
           </div>
+          <p className="mt-1 font-display text-sm font-bold text-white sm:text-base">
+            {current.headline}
+          </p>
+          <p className="mt-0.5 text-xs leading-relaxed text-[#B2B2B2]">
+            {current.caption}
+          </p>
         </div>
 
         {/* Video Progress & Controls Bar */}
