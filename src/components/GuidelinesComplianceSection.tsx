@@ -55,7 +55,7 @@ export function GuidelinesComplianceSection() {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between gap-2 bg-[#1D1D1B] px-5 py-4 text-xs font-semibold text-white">
+              <div className="flex flex-wrap items-center justify-center gap-2 bg-[#1D1D1B] px-4 py-4 text-xs font-semibold text-white sm:justify-between sm:px-5">
                 <span className="text-[#D1D5DB]">1. Pregunta</span>
                 <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#D5007F]" />
                 <span className="text-[#FF6EC4]">2. Filtro RAG</span>
@@ -69,12 +69,14 @@ export function GuidelinesComplianceSection() {
 
           {/* Right: Editorial Numbered List (cleaner than 4 generic boxes) */}
           <div className="lg:col-span-7">
-            <p className="text-xs font-bold uppercase tracking-widest text-[#D5007F]">
-              Lineamientos e Identidad
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#1D1D1B] sm:text-4xl">
-              Construido bajo los estándares del INE
-            </h2>
+            <div className="text-center lg:text-left">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#D5007F]">
+                Lineamientos e Identidad
+              </p>
+              <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#1D1D1B] sm:text-4xl">
+                Construido bajo los estándares del INE
+              </h2>
+            </div>
 
             <div className="mt-6 divide-y divide-[#E5E7EB] rounded-2xl border border-[#E5E7EB] bg-white px-6 shadow-2xs">
               {COMPLIANCE_PILLARS.map((pillar) => (

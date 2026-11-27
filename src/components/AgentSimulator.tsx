@@ -260,7 +260,7 @@ export function AgentSimulator({ externalQuery }: AgentSimulatorProps) {
       className="border-y border-[#E5E7EB] bg-[#F6F7F9] py-8 sm:py-10"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div className="mb-6 flex flex-col justify-between gap-4 text-center md:flex-row md:items-end md:text-left">
           <div>
             <span className="inline-flex items-center rounded-full border border-[#F5C2E0] bg-[#FDF2F8] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#A80064]">
               Demostración Interactiva
@@ -268,7 +268,7 @@ export function AgentSimulator({ externalQuery }: AgentSimulatorProps) {
             <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#1D1D1B] sm:text-4xl">
               Prueba cómo responde el Agente Electoral
             </h2>
-            <p className="mt-2 max-w-2xl text-base text-[#3D3E40]">
+            <p className="mx-auto mt-2 max-w-2xl text-sm text-[#3D3E40] sm:text-base md:mx-0">
               Cambia de perfil (Ciudadanía, Funcionariado u Observación) o
               selecciona una consulta para probar el agente.
             </p>
@@ -276,7 +276,7 @@ export function AgentSimulator({ externalQuery }: AgentSimulatorProps) {
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-2 self-start rounded-lg border border-[#D1D5DB] bg-white px-3.5 py-2 text-xs font-semibold text-[#3D3E40] transition-colors hover:border-[#D5007F] hover:text-[#D5007F] md:self-auto"
+            className="inline-flex items-center gap-2 self-center rounded-lg border border-[#D1D5DB] bg-white px-3.5 py-2 text-xs font-semibold text-[#3D3E40] transition-colors hover:border-[#D5007F] hover:text-[#D5007F] md:self-auto"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Reiniciar conversación
@@ -352,12 +352,12 @@ export function AgentSimulator({ externalQuery }: AgentSimulatorProps) {
           </div>
 
           {/* Right panel: Interactive Chat Interface with matched height */}
-          <div className="flex h-[540px] flex-col overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-md lg:col-span-8 lg:h-[580px]">
+          <div className="flex h-[500px] flex-col overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-md sm:h-[540px] lg:col-span-8 lg:h-[580px]">
             {/* Chat header with functional profile switcher */}
-            <div className="border-b border-[#2E2E2B] border-t-4 border-t-[#D5007F] bg-[#1D1D1B] px-5 py-3.5 text-white">
-              <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="border-b border-[#2E2E2B] border-t-4 border-t-[#D5007F] bg-[#1D1D1B] px-4 py-3.5 text-white sm:px-5">
+              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#D5007F] font-display text-xs font-extrabold tracking-tight text-white">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#D5007F] font-display text-xs font-extrabold tracking-tight text-white">
                     INE
                   </div>
                   <div>
@@ -372,7 +372,7 @@ export function AgentSimulator({ externalQuery }: AgentSimulatorProps) {
                 </div>
 
                 {/* Audience profile pills */}
-                <div className="flex items-center gap-1 rounded-lg bg-[#2B2B28] p-1">
+                <div className="flex flex-wrap items-center justify-center gap-1 rounded-lg bg-[#2B2B28] p-1 sm:justify-start">
                   {(Object.keys(PROFILE_DATA) as ProfileKey[]).map((prof) => (
                     <button
                       key={prof}

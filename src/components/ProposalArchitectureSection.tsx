@@ -32,7 +32,7 @@ export function ProposalArchitectureSection() {
   return (
     <section id="arquitectura" className="bg-white py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-4 text-center md:flex-row md:items-end md:text-left">
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-[#D5007F]">
               Despliegue Omnicanal
@@ -41,7 +41,7 @@ export function ProposalArchitectureSection() {
               Donde la ciudadanía ya consulta al INE
             </h2>
           </div>
-          <p className="max-w-md text-sm text-[#6E7175]">
+          <p className="mx-auto max-w-md text-sm text-[#6E7175] md:mx-0">
             Un mismo motor normativo conectado a canales digitales y presenciales
             en 8 semanas.
           </p>

@@ -20,7 +20,7 @@ export function PilotContactSection() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-6">
+          <div className="text-center lg:col-span-6 lg:text-left">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#D5007F]/50 bg-[#D5007F]/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#FF6EC4]">
               <Building2 className="h-3.5 w-3.5" />
               Propuesta Técnica y Piloto Institucional
@@ -28,7 +28,7 @@ export function PilotContactSection() {
             <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
               Llevemos la orientación electoral inteligente a toda la ciudadanía
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#D1D5DB]">
+            <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#D1D5DB] lg:mx-0">
               Solicita una demostración técnica personalizada con el corpus
               normativo real del INE, pruebas de neutralidad editorial y
               dimensionamiento para la próxima Jornada Electoral.

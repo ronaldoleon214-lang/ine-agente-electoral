@@ -17,8 +17,8 @@ export function ElectoralStagesSection() {
   return (
     <section id="etapas" className="bg-white py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div className="max-w-2xl">
+        <div className="flex flex-col justify-between gap-4 text-center md:flex-row md:items-end md:text-left">
+          <div className="mx-auto max-w-2xl md:mx-0">
             <p className="text-xs font-bold uppercase tracking-widest text-[#D5007F]">
               Ciclo Electoral Completo · LGIPE
             </p>
@@ -26,7 +26,7 @@ export function ElectoralStagesSection() {
               Un agente que acompaña cada etapa
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-[#6E7175]">
+          <p className="mx-auto max-w-md text-sm leading-relaxed text-[#6E7175] md:mx-0">
             El conocimiento del asistente se adapta automáticamente al calendario
             electoral desde la preparación hasta la calificación.
           </p>
