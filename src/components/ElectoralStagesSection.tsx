@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Calendar, CheckCircle2, ArrowRight } from "lucide-react";
+import { CheckCircle2, ArrowRight } from "lucide-react";
 import { ELECTORAL_STAGES } from "../data/electoralKnowledge";
 
 export function ElectoralStagesSection() {
@@ -7,24 +7,24 @@ export function ElectoralStagesSection() {
   const current = ELECTORAL_STAGES[selectedIndex];
 
   return (
-    <section id="etapas" className="bg-white py-8 sm:py-10">
+    <section id="etapas" className="bg-white py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F5C2E0] bg-[#FDF2F8] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#A80064]">
-            <Calendar className="h-3.5 w-3.5 text-[#D5007F]" />
-            Cobertura del Ciclo Electoral (LGIPE)
-          </span>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#1D1D1B] sm:text-4xl">
-            Un agente que evoluciona con cada etapa del Proceso Electoral
-          </h2>
-          <p className="mt-3 text-base leading-relaxed text-[#3D3E40]">
-            Las preguntas de la ciudadanía cambian según el calendario
-            electoral. El conocimiento del agente se actualiza por fase para
-            dar respuestas oportunas desde la preparación hasta la calificación.
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div className="max-w-2xl">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#D5007F]">
+              Ciclo Electoral Completo · LGIPE
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#1D1D1B] sm:text-4xl">
+              Un agente que acompaña cada etapa
+            </h2>
+          </div>
+          <p className="max-w-md text-sm leading-relaxed text-[#6E7175]">
+            El conocimiento del asistente se adapta automáticamente al calendario
+            electoral desde la preparación hasta la calificación.
           </p>
         </div>
 
-        {/* Stage selector tabs */}
+        {/* Sleek horizontal stage selector */}
         <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {ELECTORAL_STAGES.map((stage, idx) => {
             const active = idx === selectedIndex;
@@ -33,19 +33,19 @@ export function ElectoralStagesSection() {
                 key={stage.number}
                 type="button"
                 onClick={() => setSelectedIndex(idx)}
-                className={`group rounded-xl border p-5 text-left transition-all ${
+                className={`group flex flex-col justify-between rounded-2xl border p-5 text-left transition-all ${
                   active
-                    ? "border-[#D5007F] bg-[#D5007F] text-white shadow-md shadow-[#D5007F]/20"
+                    ? "border-[#D5007F] bg-[#D5007F] text-white shadow-lg shadow-[#D5007F]/20"
                     : "border-[#E5E7EB] bg-[#F9FAFB] text-[#1D1D1B] hover:border-[#F5C2E0] hover:bg-[#FDF2F8]"
                 }`}
               >
                 <div className="flex items-center justify-between">
                   <span
-                    className={`font-display text-xs font-bold tracking-widest ${
+                    className={`font-mono text-xs font-bold ${
                       active ? "text-white/90" : "text-[#D5007F]"
                     }`}
                   >
-                    ETAPA {stage.number}
+                    {stage.number}
                   </span>
                   <ArrowRight
                     className={`h-4 w-4 transition-transform ${
@@ -55,55 +55,57 @@ export function ElectoralStagesSection() {
                     }`}
                   />
                 </div>
-                <h3 className="mt-2 font-display text-lg font-bold leading-snug">
-                  {stage.title}
-                </h3>
-                <p
-                  className={`mt-1 text-xs ${
-                    active ? "text-white/85" : "text-[#6E7175]"
-                  }`}
-                >
-                  {stage.period}
-                </p>
+                <div className="mt-4">
+                  <h3 className="font-display text-base font-bold leading-snug">
+                    {stage.title}
+                  </h3>
+                  <p
+                    className={`mt-1 text-xs ${
+                      active ? "text-white/85" : "text-[#6E7175]"
+                    }`}
+                  >
+                    {stage.period}
+                  </p>
+                </div>
               </button>
             );
           })}
         </div>
 
-        {/* Active stage detail panel with editorial photo */}
-        <div className="mt-6 overflow-hidden rounded-2xl border border-[#F5C2E0] bg-gradient-to-br from-[#FDF2F8] via-white to-[#F6F7F9]">
+        {/* Dark high-contrast editorial stage showcase */}
+        <div className="mt-6 overflow-hidden rounded-3xl bg-[#1D1D1B] text-white shadow-xl">
           <div className="grid lg:grid-cols-12">
-            <div className="p-6 sm:p-8 lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-md border border-[#F5C2E0] bg-white px-3 py-1 text-xs font-bold text-[#D5007F] shadow-2xs">
-                <span>Etapa {current.number}</span>
-                <span className="text-[#B2B2B2]">•</span>
-                <span className="font-medium text-[#3D3E40]">
-                  {current.period}
-                </span>
+            <div className="flex flex-col justify-between p-7 sm:p-10 lg:col-span-7">
+              <div>
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#3D3E40] bg-[#2B2B28] px-3 py-1 text-xs font-semibold text-[#FF6EC4]">
+                  <span>Etapa {current.number}</span>
+                  <span className="text-[#6E7175]">•</span>
+                  <span className="text-[#E5E7EB]">{current.period}</span>
+                </div>
+                <h3 className="mt-4 font-display text-2xl font-bold text-white sm:text-3xl">
+                  {current.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-[#D1D5DB] sm:text-base">
+                  {current.summary}
+                </p>
+
+                <ul className="mt-6 space-y-3">
+                  {current.agentCapabilities.map((cap) => (
+                    <li key={cap} className="flex items-start gap-3">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#FF6EC4]" />
+                      <span className="text-sm leading-relaxed text-[#F3F4F6]">
+                        {cap}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <h3 className="mt-4 font-display text-2xl font-bold text-[#1D1D1B] sm:text-3xl">
-                {current.title}
-              </h3>
-              <p className="mt-3 text-base leading-relaxed text-[#3D3E40]">
-                {current.summary}
-              </p>
 
-              <ul className="mt-5 space-y-2.5">
-                {current.agentCapabilities.map((cap) => (
-                  <li key={cap} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#D5007F]" />
-                    <span className="text-sm leading-relaxed text-[#1D1D1B]">
-                      {cap}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-6 flex flex-wrap gap-2">
+              <div className="mt-8 flex flex-wrap gap-2 border-t border-[#2E2E2B] pt-5">
                 {current.keyTopics.map((topic) => (
                   <span
                     key={topic}
-                    className="rounded-full border border-[#F5C2E0] bg-white px-3 py-1 text-xs font-semibold text-[#A80064]"
+                    className="rounded-lg bg-[#2B2B28] px-3 py-1.5 text-xs font-semibold text-[#E5E7EB]"
                   >
                     {topic}
                   </span>
@@ -111,22 +113,13 @@ export function ElectoralStagesSection() {
               </div>
             </div>
 
-            <div className="relative min-h-[260px] bg-[#1D1D1B] lg:col-span-5">
+            <div className="relative min-h-[280px] lg:col-span-5">
               <img
                 src="/images/jornada-electoral.jpg"
                 alt="Casilla electoral y urna de votación transparente"
                 className="h-full w-full object-cover object-center"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#1D1D1B]/80 via-transparent to-transparent" />
-              <div className="absolute right-4 bottom-4 left-4 rounded-xl border border-white/15 bg-[#1D1D1B]/85 p-3.5 text-white backdrop-blur-sm">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#FF6EC4]">
-                  Certeza y Transparencia
-                </p>
-                <p className="mt-0.5 text-xs text-[#E5E7EB]">
-                  Acompañamiento ciudadano alineado a la Ley General de
-                  Instituciones y Procedimientos Electorales.
-                </p>
-              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#1D1D1B]/80 via-transparent to-transparent lg:bg-gradient-to-r lg:from-[#1D1D1B] lg:via-transparent lg:to-transparent" />
             </div>
           </div>
         </div>
