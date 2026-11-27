@@ -5,16 +5,13 @@ export function IneBrandHeader() {
     <header className="sticky top-0 z-50 border-b border-[#E5E7EB] bg-white/95 backdrop-blur-md">
       {/* Top Rosa INE institutional ribbon */}
       <div className="bg-gradient-to-r from-[#A80064] via-[#D5007F] to-[#A80064] text-white">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-2 px-4 py-2 text-center text-[11px] sm:justify-between sm:px-6 sm:text-left sm:text-xs lg:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-center px-4 py-2 text-center text-[11px] sm:justify-start sm:px-6 sm:text-left sm:text-xs lg:px-8">
           <div className="flex items-center gap-2 font-semibold tracking-wide">
             <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-white" />
             <span>
               PROPUESTA TECNOLÓGICA · INSTITUTO NACIONAL ELECTORAL (INE)
             </span>
           </div>
-          <span className="hidden text-white/90 md:inline">
-            Identidad Institucional · Pantone 233 C (#D5007F)
-          </span>
         </div>
       </div>
 
