@@ -140,7 +140,11 @@ function findBestMatch(query: string, pool: AgentQA[]): AgentQA | null {
   return all.find((item) => item.question.toLowerCase().includes(q)) ?? null;
 }
 
-export function AgentSimulator() {
+interface AgentSimulatorProps {
+  externalQuery?: { text: string; id: number } | null;
+}
+
+export function AgentSimulator({ externalQuery }: AgentSimulatorProps) {
   const [activeProfile, setActiveProfile] = useState<ProfileKey>("Ciudadanía");
   const [messages, setMessages] = useState<ChatMessage[]>(() =>
     buildSeedMessages("Ciudadanía")
@@ -162,6 +166,14 @@ export function AgentSimulator() {
         scrollContainerRef.current.scrollHeight;
     }
   }, [messages, isTyping]);
+
+  useEffect(() => {
+    if (externalQuery?.text) {
+      setActiveProfile("Ciudadanía");
+      handleAsk(externalQuery.text);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [externalQuery]);
 
   const handleProfileChange = (profile: ProfileKey) => {
     setActiveProfile(profile);

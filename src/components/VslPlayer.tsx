@@ -156,22 +156,22 @@ export function VslPlayer() {
           )}
         </div>
 
-        {/* Clean Narrative Caption Strip below photo (keeps photo uncluttered) */}
-        <div className="border-b border-[#2E2E2B] bg-[#181817] px-5 py-3.5 text-white">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#FF6EC4]">
-              {current.num} · {current.title}
-            </span>
-            <span className="rounded bg-[#D5007F]/20 px-2 py-0.5 text-[10px] font-bold text-[#FF6EC4]">
-              {current.stat}
-            </span>
+        {/* Clean Narrative Caption Strip (compact, single-line summary so whole player fits above the fold) */}
+        <div className="flex items-center justify-between gap-4 border-b border-[#2E2E2B] bg-[#181817] px-5 py-3 text-white">
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-2">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#FF6EC4]">
+                {current.num} · {current.title}
+              </span>
+              <span className="text-[#4B5563]">•</span>
+              <span className="truncate text-xs text-[#D1D5DB]">
+                {current.headline}
+              </span>
+            </div>
           </div>
-          <p className="mt-1 font-display text-sm font-bold text-white sm:text-base">
-            {current.headline}
-          </p>
-          <p className="mt-0.5 text-xs leading-relaxed text-[#B2B2B2]">
-            {current.caption}
-          </p>
+          <span className="hidden shrink-0 rounded bg-[#D5007F]/20 px-2.5 py-0.5 text-[10px] font-bold text-[#FF6EC4] sm:inline-block">
+            {current.stat}
+          </span>
         </div>
 
         {/* Video Progress & Controls Bar */}
