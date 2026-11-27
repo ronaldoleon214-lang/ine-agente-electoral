@@ -1,6 +1,10 @@
 import { ShieldCheck, ArrowUpRight } from "lucide-react";
 
-export function IneBrandHeader() {
+interface IneBrandHeaderProps {
+  onOpenChat?: () => void;
+}
+
+export function IneBrandHeader({ onOpenChat }: IneBrandHeaderProps) {
   return (
     <header className="sticky top-0 z-50 border-b border-[#E5E7EB] bg-white/95 backdrop-blur-md">
       {/* Top Rosa INE institutional ribbon */}
@@ -39,12 +43,6 @@ export function IneBrandHeader() {
         </a>
 
         <nav className="hidden items-center gap-7 text-sm font-medium text-[#3D3E40] lg:flex">
-          <a
-            href="#simulador"
-            className="transition-colors hover:text-[#D5007F]"
-          >
-            Simulador
-          </a>
           <a href="#etapas" className="transition-colors hover:text-[#D5007F]">
             Etapas del Proceso
           </a>
@@ -63,12 +61,13 @@ export function IneBrandHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <a
-            href="#simulador"
-            className="hidden rounded-lg border border-[#F5C2E0] bg-[#FDF2F8] px-3.5 py-2 text-xs font-semibold text-[#A80064] transition-colors hover:bg-[#FCE7F3] sm:inline-flex"
+          <button
+            type="button"
+            onClick={onOpenChat}
+            className="hidden cursor-pointer rounded-lg border border-[#F5C2E0] bg-[#FDF2F8] px-3.5 py-2 text-xs font-semibold text-[#A80064] transition-colors hover:bg-[#FCE7F3] sm:inline-flex"
           >
-            Probar Agente
-          </a>
+            Abrir Agente
+          </button>
           <a
             href="#contacto"
             className="inline-flex items-center gap-1.5 rounded-lg bg-[#D5007F] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#A80064]"

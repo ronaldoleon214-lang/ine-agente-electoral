@@ -239,10 +239,10 @@ export function VslPlayer() {
             </div>
 
             <a
-              href="#simulador"
+              href="#etapas"
               className="hidden items-center gap-1 text-[11px] font-semibold text-[#FF6EC4] hover:underline sm:inline-flex"
             >
-              <span>Probar</span>
+              <span>Ver etapas</span>
               <ChevronRight className="h-3.5 w-3.5" />
               <Maximize2 className="sr-only" />
             </a>

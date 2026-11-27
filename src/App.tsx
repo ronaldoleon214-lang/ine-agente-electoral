@@ -1,39 +1,32 @@
-import { useState } from "react";
-import { Search, ArrowRight } from "lucide-react";
 import { IneBrandHeader } from "./components/IneBrandHeader";
 import { VslPlayer } from "./components/VslPlayer";
-import { AgentSimulator } from "./components/AgentSimulator";
 import { ElectoralStagesSection } from "./components/ElectoralStagesSection";
 import { GuidelinesComplianceSection } from "./components/GuidelinesComplianceSection";
 import { ProposalArchitectureSection } from "./components/ProposalArchitectureSection";
 import { PilotContactSection } from "./components/PilotContactSection";
-
-const HERO_QUICK_PROMPTS = [
-  "¿Cómo tramito mi Credencial?",
-  "¿Dónde ubico mi casilla?",
-  "Diferencia entre PREP y Cómputos"
-];
+import { ArrowDown, Play } from "lucide-react";
 
 export function App() {
-  const [heroQuery, setHeroQuery] = useState("");
-  const [dispatchedQuery, setDispatchedQuery] = useState<{
-    text: string;
-    id: number;
-  } | null>(null);
-
-  const launchQueryInSimulator = (text: string) => {
-    const trimmed = text.trim();
-    if (!trimmed) return;
-    setDispatchedQuery({ text: trimmed, id: Date.now() });
-    setHeroQuery("");
-    document
-      .getElementById("simulador")
-      ?.scrollIntoView({ behavior: "smooth" });
+  const openLiveChat = () => {
+    const win = window as unknown as {
+      leadconnector?: { chatWidget?: { openWidget?: () => void } };
+    };
+    if (win.leadconnector?.chatWidget?.openWidget) {
+      win.leadconnector.chatWidget.openWidget();
+      return;
+    }
+    const widget = document.querySelector("chat-widget");
+    const btn = widget?.shadowRoot?.querySelector("button");
+    if (btn) {
+      btn.click();
+    } else {
+      document.getElementById("etapas")?.scrollIntoView({ behavior: "smooth" });
+    }
   };
 
   return (
     <div className="min-h-screen bg-white text-[#1D1D1B]">
-      <IneBrandHeader />
+      <IneBrandHeader onOpenChat={openLiveChat} />
 
       <main>
         {/* Flagship INE Interactive Hero */}
@@ -68,45 +61,22 @@ export function App() {
                   INETEL.
                 </p>
 
-                {/* Interactive Instant Search Bar directly in Hero */}
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    launchQueryInSimulator(heroQuery);
-                  }}
-                  className="mx-auto mt-6 flex max-w-xl items-center overflow-hidden rounded-2xl border border-white/20 bg-white p-1.5 shadow-2xl shadow-black/40 lg:mx-0"
-                >
-                  <div className="flex min-w-0 flex-1 items-center gap-2 px-2.5 sm:gap-2.5 sm:px-3">
-                    <Search className="h-4 w-4 shrink-0 text-[#D5007F]" />
-                    <input
-                      type="text"
-                      value={heroQuery}
-                      onChange={(e) => setHeroQuery(e.target.value)}
-                      placeholder="Pregunta sobre credencial, casillas, PREP..."
-                      className="min-w-0 w-full bg-transparent py-2 text-xs text-[#1D1D1B] placeholder:text-[#6E7175] focus:outline-none sm:text-sm"
-                    />
-                  </div>
+                <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5 lg:justify-start">
                   <button
-                    type="submit"
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#D5007F] px-3.5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#A80064] sm:px-5 sm:text-sm"
+                    type="button"
+                    onClick={openLiveChat}
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#D5007F] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#D5007F]/40 transition-all hover:bg-[#A80064]"
                   >
-                    <span>Consultar</span>
-                    <ArrowRight className="h-4 w-4" />
+                    <Play className="h-3.5 w-3.5 fill-current" />
+                    <span>Hablar con el Agente en Vivo</span>
                   </button>
-                </form>
-
-                {/* Instant clickable prompt chips */}
-                <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2 lg:justify-start">
-                  {HERO_QUICK_PROMPTS.map((prompt) => (
-                    <button
-                      key={prompt}
-                      type="button"
-                      onClick={() => launchQueryInSimulator(prompt)}
-                      className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium text-[#F3F4F6] backdrop-blur-sm transition-colors hover:border-[#FF6EC4] hover:bg-[#D5007F] hover:text-white"
-                    >
-                      {prompt}
-                    </button>
-                  ))}
+                  <a
+                    href="#etapas"
+                    className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-black/40 px-5 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:border-[#FF6EC4] hover:bg-black/60"
+                  >
+                    <span>Explorar Etapas</span>
+                    <ArrowDown className="h-4 w-4" />
+                  </a>
                 </div>
 
                 {/* Compact executive metrics */}
@@ -140,7 +110,6 @@ export function App() {
           </div>
         </section>
 
-        <AgentSimulator externalQuery={dispatchedQuery} />
         <ElectoralStagesSection />
         <GuidelinesComplianceSection />
         <ProposalArchitectureSection />
