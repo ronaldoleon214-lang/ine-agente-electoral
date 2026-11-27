@@ -1,4 +1,4 @@
-import { ArrowDown, CheckCircle2, Play } from "lucide-react";
+import { ArrowDown, Play } from "lucide-react";
 import { IneBrandHeader } from "./components/IneBrandHeader";
 import { VslPlayer } from "./components/VslPlayer";
 import { AgentSimulator } from "./components/AgentSimulator";
@@ -13,93 +13,90 @@ export function App() {
       <IneBrandHeader />
 
       <main>
-        {/* High-Impact Dark Hero with VSL */}
+        {/* High-Impact Centered Cinema Hero with VSL */}
         <section
           id="inicio"
-          className="relative overflow-hidden bg-[#141413] pt-10 pb-14 text-white sm:pt-14 sm:pb-16"
+          className="relative overflow-hidden bg-[#0F0F0E] pt-10 pb-14 text-white sm:pt-14 sm:pb-16"
         >
-          {/* Ambient Rosa INE spotlight */}
-          <div className="pointer-events-none absolute top-0 right-0 h-[420px] w-[520px] rounded-full bg-[#D5007F]/20 blur-[120px]" />
-          <div className="pointer-events-none absolute bottom-0 left-0 h-[280px] w-[380px] rounded-full bg-[#D5007F]/10 blur-[100px]" />
+          {/* Subtle atmospheric civic backdrop */}
+          <img
+            src="/images/urnas-mexico.jpg"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-[0.08] grayscale"
+          />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0F0F0E]/85 via-[#0F0F0E]/75 to-[#0F0F0E]" />
 
-          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
-              <div className="lg:col-span-5">
-                <span className="inline-flex items-center gap-2 rounded-full border border-[#D5007F]/40 bg-[#D5007F]/15 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#FF6EC4]">
-                  Propuesta Tecnológica · INE
-                </span>
+          {/* Ambient Rosa INE spotlights */}
+          <div className="pointer-events-none absolute top-10 left-1/2 h-[360px] w-[720px] -translate-x-1/2 rounded-full bg-[#D5007F]/20 blur-[130px]" />
 
-                <h1 className="mt-5 font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.06]">
-                  Orientación electoral{" "}
-                  <span className="text-[#FF47B3]">clara e imparcial</span>{" "}
-                  para todo México
-                </h1>
+          <div className="relative mx-auto max-w-6xl px-4 text-center sm:px-6 lg:px-8">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#D5007F]/45 bg-[#D5007F]/15 px-4 py-1 text-xs font-bold uppercase tracking-widest text-[#FF6EC4]">
+              Propuesta Tecnológica · Instituto Nacional Electoral
+            </span>
 
-                <p className="mt-5 border-l-4 border-[#D5007F] pl-4 text-base leading-relaxed text-[#D1D5DB]">
-                  Un agente conversacional 24/7 diseñado bajo los lineamientos
-                  del INE para resolver dudas sobre credencialización, casillas,
-                  PREP y cada etapa del Proceso Electoral.
+            <h1 className="mx-auto mt-5 max-w-4xl font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.75rem] lg:leading-[1.05]">
+              Orientación electoral{" "}
+              <span className="bg-gradient-to-r from-[#FF47B3] to-[#D5007F] bg-clip-text text-transparent">
+                clara e imparcial
+              </span>{" "}
+              para todo México
+            </h1>
+
+            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[#D1D5DB] sm:text-lg">
+              Agente conversacional 24/7 diseñado bajo los lineamientos del INE
+              para resolver dudas sobre credencialización, casillas, PREP y
+              cada etapa del Proceso Electoral.
+            </p>
+
+            {/* Primary CTAs */}
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
+              <a
+                href="#simulador"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#D5007F] px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#D5007F]/40 transition-all hover:bg-[#A80064]"
+              >
+                <span>Probar Simulador en Vivo</span>
+                <ArrowDown className="h-4 w-4" />
+              </a>
+              <a
+                href="#contacto"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:border-[#FF6EC4] hover:bg-white/10"
+              >
+                <Play className="h-3.5 w-3.5 text-[#FF6EC4]" />
+                <span>Solicitar Piloto</span>
+              </a>
+            </div>
+
+            {/* Wide Cinema VSL Showcase */}
+            <div className="mt-10">
+              <VslPlayer />
+            </div>
+
+            {/* Executive Trust & Metrics Strip */}
+            <div className="mx-auto mt-10 grid max-w-3xl grid-cols-3 divide-x divide-white/10 rounded-2xl border border-white/10 bg-white/[0.03] py-4 backdrop-blur-sm">
+              <div className="px-3">
+                <p className="font-display text-2xl font-extrabold text-[#FF6EC4] sm:text-3xl">
+                  24/7
                 </p>
-
-                <div className="mt-7 flex flex-wrap items-center gap-3.5">
-                  <a
-                    href="#simulador"
-                    className="inline-flex items-center gap-2 rounded-xl bg-[#D5007F] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#D5007F]/35 transition-all hover:bg-[#A80064]"
-                  >
-                    <span>Probar Simulador en Vivo</span>
-                    <ArrowDown className="h-4 w-4" />
-                  </a>
-                  <a
-                    href="#contacto"
-                    className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-5 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:border-[#FF6EC4] hover:bg-white/10"
-                  >
-                    <Play className="h-3.5 w-3.5 text-[#FF6EC4]" />
-                    <span>Solicitar Piloto</span>
-                  </a>
-                </div>
-
-                <div className="mt-7 grid grid-cols-3 gap-4 border-t border-white/10 pt-5">
-                  <div>
-                    <p className="font-display text-2xl font-extrabold text-[#FF6EC4]">
-                      24/7
-                    </p>
-                    <p className="mt-0.5 text-xs text-[#9CA3AF]">
-                      Atención continua
-                    </p>
-                  </div>
-                  <div>
-                    <p className="font-display text-2xl font-extrabold text-white">
-                      &lt; 2s
-                    </p>
-                    <p className="mt-0.5 text-xs text-[#9CA3AF]">
-                      Respuesta LGIPE
-                    </p>
-                  </div>
-                  <div>
-                    <p className="font-display text-2xl font-extrabold text-white">
-                      300
-                    </p>
-                    <p className="mt-0.5 text-xs text-[#9CA3AF]">
-                      Distritos cubiertos
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-[#9CA3AF]">
-                  <span className="flex items-center gap-1.5">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-[#FF6EC4]" />
-                    Sin sesgo partidista
-                  </span>
-                  <span className="flex items-center gap-1.5">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-[#FF6EC4]" />
-                    Web, WhatsApp e INETEL
-                  </span>
-                </div>
+                <p className="mt-0.5 text-xs text-[#9CA3AF]">
+                  Atención continua
+                </p>
               </div>
-
-              {/* Right Column: Interactive VSL Player */}
-              <div className="lg:col-span-7">
-                <VslPlayer />
+              <div className="px-3">
+                <p className="font-display text-2xl font-extrabold text-white sm:text-3xl">
+                  &lt; 2s
+                </p>
+                <p className="mt-0.5 text-xs text-[#9CA3AF]">
+                  Respuesta LGIPE
+                </p>
+              </div>
+              <div className="px-3">
+                <p className="font-display text-2xl font-extrabold text-white sm:text-3xl">
+                  300
+                </p>
+                <p className="mt-0.5 text-xs text-[#9CA3AF]">
+                  Distritos cubiertos
+                </p>
               </div>
             </div>
           </div>

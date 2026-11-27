@@ -108,13 +108,13 @@ export function VslPlayer() {
   };
 
   return (
-    <div id="vsl" className="relative mx-auto w-full max-w-2xl lg:max-w-none">
+    <div id="vsl" className="relative mx-auto w-full max-w-4xl">
       {/* Ambient Rosa INE spotlight */}
-      <div className="pointer-events-none absolute -inset-4 rounded-3xl bg-[#D5007F]/20 blur-2xl" />
+      <div className="pointer-events-none absolute -inset-5 rounded-3xl bg-[#D5007F]/25 blur-3xl" />
 
-      <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-[#141413] shadow-2xl shadow-black/50">
+      <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-[#141413] shadow-2xl shadow-black/70">
         {/* Video Viewport */}
-        <div className="relative aspect-[16/10] w-full overflow-hidden bg-black">
+        <div className="relative aspect-[16/9] w-full overflow-hidden bg-black">
           <img
             src={current.image}
             alt={current.headline}
